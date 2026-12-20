@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python Learning Academy</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5efff;
+            text-align: center;
+        }
+
+        header {
+            background: linear-gradient(90deg, #8e44ad, #e84393);
+            color: white;
+            padding: 35px;
+        }
+
+        nav {
+            background: #25213b;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+        }
+
+        .box {
+            background: white;
+            margin: 25px auto;
+            padding: 25px;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #ddd;
+        }
+
+        button {
+            background: #8e44ad;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐍 Python Learning Academy</h1>
+    <p>Learn Python From Zero to Hero</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#lessons">Lessons</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="box">
+    <h2>Welcome Students!</h2>
+    <p>Start your Python coding journey today.</p>
+    <button onclick="alert('Welcome to Python Learning!')">
+        Start Learning
+    </button>
+</div>
+
+<div class="box" id="lessons">
+    <h2>📚 Python Lessons</h2>
+    <p>Lesson 1: Introduction to Python</p>
+    <p>Lesson 2: Variables</p>
+    <p>Lesson 3: If Else</p>
+    <p>Lesson 4: Loops</p>
+</div>
+
+<div class="box" id="quiz">
+    <h2>📝 Practice Quiz</h2>
+    <p>Python is a programming language?</p>
+    <button onclick="alert('Correct Answer!')">Yes</button>
+    <button onclick="alert('Try Again!')">No</button>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+<div class="box">
+    <h2>💻 Python Code Practice</h2>
+
+    <textarea id="code" rows="6" cols="40"
+    placeholder="Write your Python code here...">print("Hello World!")</textarea>
+
+    <br><br>
+
+    <button onclick="runCode()">Run Code</button>
+
+    <h3>Output:</h3>
+    <pre id="output">Your output will appear here.</pre>
+</div>
+
+<script>
+function runCode() {
+    let code = document.getElementById("code").value;
+
+    if (code.trim() === 'print("Hello World!")') {
+        document.getElementById("output").innerText =
+            "Hello World!";
+    } else {
+        document.getElementById("output").innerText =
+            "Practice example: Try print(\"Hello World!\")";
+    }
+}
+</script>
+
+
+
+<div class="box">
+    <h2>👨‍🎓 Student Dashboard</h2>
+
+    <input type="text" id="studentName"
+    placeholder="Enter your name">
+
+    <button onclick="welcomeStudent()">Submit</button>
+
+    <h3 id="welcome"></h3>
+
+    <hr>
+
+    <h2>📊 Your Progress</h2>
+
+    <progress id="progress" value="0" max="4"></progress>
+    <p id="progressText">0/4 Lessons Completed</p>
+
+    <button onclick="completeLesson()">
+        Complete Lesson
+    </button>
+</div>
+
+<script>
+let completed = 0;
+
+function welcomeStudent() {
+    let name = document.getElementById("studentName").value;
+    document.getElementById("welcome").innerText =
+        "Welcome " + name + "!";
+}
+
+function completeLesson() {
+    if (completed < 4) {
+        completed++;
+    }
+
+    document.getElementById("progress").value = completed;
+    document.getElementById("progressText").innerText =
+        completed + "/4 Lessons Completed";
+}
+</script>
+
+
+<div class="box">
+    <h2>🔐 Student Login</h2>
+
+    <input type="text" id="loginName"
+    placeholder="Enter your name">
+
+    <br><br>
+
+    <input type="password" id="loginPassword"
+    placeholder="Create a password">
+
+    <br><br>
+
+    <button onclick="login()">Login</button>
+
+    <h3 id="loginMessage"></h3>
+</div>
+
+<script>
+function login() {
+    let name = document.getElementById("loginName").value;
+    let password = document.getElementById("loginPassword").value;
+
+    if (name === "" || password === "") {
+        document.getElementById("loginMessage").innerText =
+        "Please fill all details!";
+    } else {
+        document.getElementById("loginMessage").innerText =
+        "Welcome " + name + "!";
+    }
+}
+</script>
+
+
+<div class="box">
+    <h2>🧠 Python Knowledge Test</h2>
+
+    <p>1. Python mein output dikhane ke liye kya use hota hai?</p>
+
+    <button onclick="checkAnswer('wrong')">input()</button>
+    <button onclick="checkAnswer('right')">print()</button>
+    <button onclick="checkAnswer('wrong')">loop()</button>
+
+    <h3 id="quizResult"></h3>
+    <h3 id="score">Score: 0</h3>
+</div>
+
+<script>
+let score = 0;
+let answered = false;
+
+function checkAnswer(answer) {
+    if (answered) {
+        return;
+    }
+
+    answered = true;
+
+    if (answer === "right") {
+        score++;
+        document.getElementById("quizResult").innerText =
+            "Correct Answer! 🎉";
+    } else {
+        document.getElementById("quizResult").innerText =
+            "Wrong Answer. Try next time!";
+    }
+
+    document.getElementById("score").innerText =
+        "Score: " + score;
+}
+</script>
+
+
+<div class="box">
+    <h2>🐍 Python Online Compiler</h2>
+
+    <textarea id="pythonCode" rows="7"
+    style="width:90%; padding:10px;"
+    placeholder="Write Python code here">print("Hello Deepak!")</textarea>
+
+    <br><br>
+
+    <button onclick="runPython()">Run Python</button>
+
+    <h3>Output:</h3>
+    <pre id="pythonOutput">Output will appear here</pre>
+</div>
+
+<script>
+async function runPython() {
+    let code = document.getElementById("pythonCode").value;
+
+    document.getElementById("pythonOutput").innerText =
+        "Python compiler connect karna baaki hai!";
+}
+</script>
+
+
+/* Professional Design */
+
+body {
+    background: #f7f0ff;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #e84393;
+}
+
+.box {
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #d5c3e8;
+}
+
+button {
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e84393;
+    transform: scale(1.05);
+}
+
+input, textarea {
+    border: 1px solid #d8c6e8;
+    border-radius: 8px;
+    padding: 12px;
+    max-width: 90%;
+}
+
+
+<footer style="
+background:#25213b;
+color:white;
+padding:25px;
+text-align:center;
+margin-top:30px;">
+
+<h2>Code With Deepak</h2>
+<p>Learn Python. Build Your Future.</p>
+<p>© 2026 Code With Deepak</p>
+
+</footer
+
+<h1>🐍 Python Learning Academy</h1>
+<p>Learn Python From Zero to Hero</p>
+
+<h1>🐍 Code With Deepak</h1>
+<p>Learn Python From Zero to Hero</p>
+<p>Learn • Practice • Build • Grow</p>
+
+<title>Python Learning Academy</title>
+
+<title>Code With Deepak</title>
+
+<div class="box" id="lessons"></div>
+
+
+<div class="box" id="lessons">
+    <h2>📚 Learn Python</h2>
+
+    <h3>Lesson 1: Introduction to Python</h3>
+    <button onclick="openLesson(1)">Start Lesson</button>
+
+    <h3>Lesson 2: Variables</h3>
+    <button onclick="openLesson(2)">Start Lesson</button>
+
+    <h3>Lesson 3: If Else</h3>
+    <button onclick="openLesson(3)">Start Lesson</button>
+
+    <h3>Lesson 4: Loops</h3>
+    <button onclick="openLesson(4)">Start Lesson</button>
+
+    <p id="lessonContent"></p>
+</div>
+
+<script>
+function openLesson(number) {
+    let lessons = {
+        1: "Python is a programming language. Example: print('Hello')",
+        2: "Variables store data. Example: name = 'Deepak'",
+        3: "If Else helps us make decisions.",
+        4: "Loops repeat code multiple times."
+    };
+
+    document.getElementById("lessonContent").innerText =
+        lessons[number];
+}
+</script>
+
+
+<div class="box">
+    <h2>🎥 Python Video Classes</h2>
+
+    <p>Class 1: Python Introduction</p>
+
+    <iframe
+        width="100%"
+        height="250"
+        src="https://www.youtube.com/embed/kqtD5dpn9C8"
+        title="Python Tutorial"
+        allowfullscreen>
+    </iframe>
+
+    <p>Class 2: Python Basics</p>
+
+    <iframe
+        width="100%"
+        height="250"
+        src="https://www.youtube.com/embed/rfscVS0vtbw"
+        title="Python Basics"
+        allowfullscreen>
+    </iframe>
+</div>
+
+
+<div class="box" id="certificate">
+    <h2>🏆 Python Course Certificate</h2>
+
+    <p>Enter Student Name:</p>
+
+    <input type="text" id="certName"
+    placeholder="Your Full Name">
+
+    <br><br>
+
+    <button onclick="generateCertificate()">
+        Generate Certificate
+    </button>
+
+    <div id="certResult"></div>
+</div>
+
+<script>
+function generateCertificate() {
+    let name = document.getElementById("certName").value;
+
+    if (name.trim() === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    document.getElementById("certResult").innerHTML = `
+        <div style="border:4px solid #8e44ad;
+        padding:20px; margin-top:20px; background:#f7f0ff;">
+
+        <h2>🏆 CERTIFICATE</h2>
+        <p>This certificate is presented to</p>
+        <h2>${name}</h2>
+        <p>For completing the Python Learning Course</p>
+        <h3>Code With Deepak</h3>
+        </div>
+    `;
+}
+</script>
+
+<button onclick="window.print()">
+    📥 Download Certificate
+</button>
+
+
+<div class="box">
+    <h2>📝 Student Registration</h2>
+
+    <input id="regName" type="text"
+    placeholder="Full Name">
+
+    <br><br>
+
+    <input id="regEmail" type="email"
+    placeholder="Email Address">
+
+    <br><br>
+
+    <input id="regPassword" type="password"
+    placeholder="Create Password">
+
+    <br><br>
+
+    <button onclick="registerStudent()">
+        Register Now
+    </button>
+
+    <h3 id="regMessage"></h3>
+</div>
+
+<script>
+function registerStudent() {
+    let name = document.getElementById("regName").value;
+    let email = document.getElementById("regEmail").value;
+    let password = document.getElementById("regPassword").value;
+
+    if (!name || !email || !password) {
+        document.getElementById("regMessage").innerText =
+        "Please fill all details!";
+        return;
+    }
+
+    document.getElementById("regMessage").innerText =
+    "Welcome " + name + "! Registration demo successful.";
+}
+</script>
+
+
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 20px 10px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .box {
+        width: 85%;
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    iframe {
+        height: 190px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
+<div class="box">
+    <h2>🐍 Code With Deepak - Python IDE</h2>
+
+    <p>Write your Python code below:</p>
+
+    <textarea id="editor"
+        rows="10"
+        style="width:90%; padding:12px; font-family:monospace;"
+>print("Hello Deepak!")
+print(10 + 20)</textarea>
+
+    <br><br>
+
+    <button id="runBtn" onclick="runPython()">
+        ▶ Run Python
+    </button>
+
+    <h3>Output:</h3>
+
+    <pre id="output"
+        style="background:#25213b; color:#fff;
+        padding:15px; text-align:left;
+        white-space:pre-wrap;">Your output will appear here...</pre>
+</div>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+
+<script>
+let pyodide = null;
+
+async function runPython() {
+    const output = document.getElementById("output");
+    const button = document.getElementById("runBtn");
+    const code = document.getElementById("editor").value;
+
+    button.disabled = true;
+    output.innerText = "Loading Python...";
+
+    try {
+        if (!pyodide) {
+            pyodide = await loadPyodide();
+        }
+
+        let result = await pyodide.runPythonAsync(`
+import io
+import sys
+
+buffer = io.StringIO()
+sys.stdout = buffer
+sys.stderr = buffer
+
+try:
+    exec(${JSON.stringify(code)})
+except Exception as error:
+    print(type(error).__name__ + ": " + str(error))
+finally:
+    sys.stdout = sys.__stdout__
+    sys.stderr = sys.__stderr__
+
+buffer.getvalue()
+`);
+
+        output.innerText = result || "Code executed successfully!";
+    }
+    catch (error) {
+        output.innerText = "Error: " + error.message;
+    }
+    finally {
+        button.disabled = false;
+    }
+}
+</script>
+
+
+<p>Enter Input:</p>
+
+<input type="text"
+id="userInput"
+placeholder="Example: Deepak">
+
+
+async function runPython() {
+    const output = document.getElementById("output");
+    const button = document.getElementById("runBtn");
+    const code = document.getElementById("editor").value;
+    const userInput = document.getElementById("userInput").value;
+
+    button.disabled = true;
+    output.innerText = "Running Python...";
+
+    try {
+        if (!pyodide) {
+            pyodide = await loadPyodide();
+        }
+
+        pyodide.globals.set("student_input", userInput);
+
+        await pyodide.runPythonAsync(`
+import builtins
+import io
+import sys
+
+buffer = io.StringIO()
+old_input = builtins.input
+builtins.input = lambda prompt="": student_input
+
+try:
+    with __import__("contextlib").redirect_stdout(buffer):
+        exec(${JSON.stringify(code)})
+except Exception as error:
+    print(type(error).__name__ + ": " + str(error))
+finally:
+    builtins.input = old_input
+`);
+
+        output.innerText = pyodide.runPython("buffer.getvalue()") || "Done!";
+    } catch (error) {
+        output.innerText = "Error: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+}
+name = input("Enter your name: ")
+print("Welcome", name)
+Welcome Deepak
+
+
+<button onclick="clearOutput()">
+    🗑 Clear Output
+</button>
+
+<button onclick="resetCode()">
+    🔄 Reset Code
+</button>
+
+
+function clearOutput() {
+    document.getElementById("output").innerText =
+        "Output cleared!";
+}
+
+function resetCode() {
+    document.getElementById("editor").value =
+        'print("Hello Deepak!")\nprint(10 + 20)';
+
+    document.getElementById("output").innerText =
+        "Your output will appear here...";
+}
+
+<h3>📚 Practice Programs</h3>
+
+<button onclick="loadProgram(1)">1. Hello World</button>
+<button onclick="loadProgram(2)">2. Add Numbers</button>
+<button onclick="loadProgram(3)">3. Multiplication</button>
+<button onclick="loadProgram(4)">4. Even or Odd</button>
+<button onclick="loadProgram(5)">5. Square</button>
+
+<script>
+function loadProgram(n) {
+    const programs = {
+        1: 'print("Hello World!")',
+        2: 'a = 10\nb = 20\nprint(a + b)',
+        3: 'n = 5\nfor i in range(1, 11):\n    print(n, "x", i, "=", n*i)',
+        4: 'n = 8\nif n % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")',
+        5: 'n = 5\nprint("Square =", n*n)'
+    };
+
+    document.getElementById("editor").value = programs[n];
+    document.getElementById("output").innerText =
+        "Press Run Python to see output.";
+}
+</script>
+
+
+<div class="box">
+    <h2>📊 Student Progress Tracker</h2>
+
+    <p>Completed Lessons:</p>
+
+    <input type="number" id="completed"
+    min="0" max="10" value="0">
+
+    <button onclick="updateProgress()">
+        Update Progress
+    </button>
+
+    <br><br>
+
+    <progress id="myProgress"
+    value="0" max="10"
+    style="width:100%; height:25px;">
+    </progress>
+
+    <h3 id="progressText">0% Completed</h3>
+</div>
+
+<script>
+function updateProgress() {
+    let value = Number(
+        document.getElementById("completed").value
+    );
+
+    if (!Number.isInteger(value) || value < 0 || value > 10) {
+        document.getElementById("progressText").innerText =
+            "Enter a number between 0 and 10";
+        return;
+    }
+
+    document.getElementById("myProgress").value = value;
+
+    let percent = value * 10;
+
+    document.getElementById("progressText").innerText =
+        percent + "% Completed";
+}
+</script>
+
+
+.dark-mode {
+    background: #171526 !important;
+    color: white !important;
+}
+
+.dark-mode .box {
+    background: #29243d !important;
+    color: white !important;
+    box-shadow: 0 4px 15px #111;
+}
+
+.dark-mode input,
+.dark-mode textarea {
+    background: #39324e;
+    color: white;
+    border: 1px solid #8e44ad;
+}
+
+<button onclick="toggleDarkMode()">
+    🌙 Change Theme
+</button>
+
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+
